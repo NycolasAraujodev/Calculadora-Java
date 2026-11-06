@@ -1,38 +1,50 @@
 # Calculadora em Java
 
-Aplicação de linha de comando em Java para operações matemáticas básicas (soma, subtração, multiplicação e divisão), com tratamento de divisão por zero e loop para múltiplos cálculos.
+Aplicação desktop em Java (Swing) para operações matemáticas básicas, com interface gráfica, operações encadeadas, formatação de resultado e tratamento de erros de cálculo.
 
 ## Funcionalidades
 
+- Interface gráfica com Swing
 - Soma, subtração, multiplicação e divisão
-- Proteção contra divisão por zero (sem interromper o programa)
-- Loop de execução: repete cálculos até o usuário optar por sair
-- Validação de operação inválida
+- Operações encadeadas (ex.: `2 + 3 * 4` executa em sequência conforme a entrada)
+- Botões `C`, `CE`, backspace (`←`), troca de sinal (`±`), porcentagem (`%`) e decimal
+- Tratamento de divisão por zero e resultados inválidos (`Erro` na interface)
 
-## Como compilar e rodar
+## Estrutura do projeto
+
+```text
+src/
+  Calculadora.java        # ponto de entrada (inicia a GUI)
+  operacoes/Operacoes.java
+  ui/CalculadoraGUI.java
+  ui/Menu.java            # menu de console (alternativo/legado)
+```
+
+## Requisitos
+
+- JDK instalado (recomendado: 17+; desenvolvido com OpenJDK 26)
+
+## Como compilar e executar
+
+No diretório `src`:
 
 ```bash
-javac Calculadora.java
+javac operacoes/Operacoes.java ui/CalculadoraGUI.java ui/Menu.java Calculadora.java
 java Calculadora
 ```
 
-## Uso
+Alternativamente, a partir da raiz do projeto:
 
-1. Digite o primeiro número
-2. Digite o segundo número
-3. Escolha a operação: `+` `-` `*` `/` ou `s` para sair
-4. O resultado é exibido e o menu se repete
-
-## Tecnologias
-
-- Java (OpenJDK 26)
-- Switch expressions para o menu de operações
-- Métodos separados por operação, desacoplados da leitura de entrada
+```bash
+javac -d out src/operacoes/Operacoes.java src/ui/CalculadoraGUI.java src/ui/Menu.java src/Calculadora.java
+java -cp out Calculadora
+```
 
 ## Possíveis melhorias futuras
 
-- Interface gráfica com Swing
 - Histórico de cálculos
+- Suporte a teclado na interface gráfica
+- Testes automatizados para `Operacoes`
 
 ## Autor
 
